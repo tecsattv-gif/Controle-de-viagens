@@ -119,8 +119,8 @@ function tripSectionHtml(t: Trip, index: number, tr: Tr): string {
       <tr><td class="k">${tr("KM inicial")}</td><td>${formatInt(t.km_start)}</td></tr>
       <tr><td class="k">${tr("KM final")}</td><td>${formatInt(t.km_end)}</td></tr>
       <tr><td class="k">${tr("KM rodados")}</td><td><b>${formatInt(t.km)} km</b></td></tr>
-      <tr><td class="k">${tr("Carregamento")}</td><td>${escapeHtml(t.loading_place || "—")}</td></tr>
-      <tr><td class="k">${tr("Descarga")}</td><td>${escapeHtml(t.unloading_place || "—")}</td></tr>
+      <tr><td class="k">${tr("Início da viagem")}</td><td>${escapeHtml(t.loading_place || "—")}</td></tr>
+      <tr><td class="k">${tr("Fim da viagem")}</td><td>${escapeHtml(t.unloading_place || "—")}</td></tr>
       <tr><td class="k">${tr("Observações")}</td><td>${escapeHtml(t.notes || "—")}</td></tr>
     </table>
     <table class="grid fin">${financeRowsHtml(t, tr)}</table>
@@ -539,8 +539,8 @@ export default function RelatoriosScreen() {
                     </View>
                   </View>
                   <Row label={t("KM inicial / final")} value={`${formatInt(trip.km_start)} → ${formatInt(trip.km_end)}`} />
-                  <Row label={t("Carregamento")} value={trip.loading_place || "—"} />
-                  <Row label={t("Descarga")} value={trip.unloading_place || "—"} />
+                  <Row label={t("Início da viagem")} value={trip.loading_place || "—"} />
+                  <Row label={t("Fim da viagem")} value={trip.unloading_place || "—"} />
                   {trip.vehicle_label ? <Row label={t("Veículo")} value={trip.vehicle_label} /> : null}
                   {trip.driver_name ? (
                     <Row

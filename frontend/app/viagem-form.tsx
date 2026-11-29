@@ -93,12 +93,12 @@ export default function ViagemFormScreen() {
   const handleSave = () => {
     const next: Record<string, string> = {};
     if (!kmStart.trim()) next.kmStart = t("Informe o KM inicial");
-    if (!loading.trim()) next.loading = t("Informe o local de carregamento");
+    if (!loading.trim()) next.loading = t("Informe o local de início da viagem");
     if (!isNaN(a) && !isNaN(b) && b < a) {
       next.kmEnd = t("O KM final deve ser igual ou superior ao KM inicial");
     }
     if (toISODate(endDate) < toISODate(date)) {
-      next.endDate = t("A data final não pode ser anterior à data de carregamento");
+      next.endDate = t("A data final não pode ser anterior à data de início da viagem");
     }
 
     if (Object.keys(next).length > 0) {
@@ -180,7 +180,7 @@ export default function ViagemFormScreen() {
 
         <View style={styles.row}>
           <DateInputField
-            label={t("Data de Carregamento")}
+            label={t("Data de início da viagem")}
             value={date}
             onChange={setDate}
             testID="field-start-date"
@@ -237,7 +237,7 @@ export default function ViagemFormScreen() {
         </View>
 
         <TextField
-          label={t("Local de carregamento")}
+          label={t("Local de início da viagem")}
           value={loading}
           onChangeText={setLoading}
           placeholder={t("Ex.: Centro de distribuição")}
@@ -254,7 +254,7 @@ export default function ViagemFormScreen() {
           testID="coords-loading"
         />
         <TextField
-          label={t("Local de descarga")}
+          label={t("Local de fim da viagem")}
           value={unload}
           onChangeText={setUnload}
           placeholder={t("Ex.: Cliente / destino")}

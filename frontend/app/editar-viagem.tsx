@@ -149,12 +149,12 @@ export default function EditarViagemScreen() {
   const handleSave = (close: boolean) => {
     const next: Record<string, string> = {};
     if (!kmStart.trim()) next.kmStart = t("Informe o KM inicial");
-    if (!loading.trim()) next.loading = t("Informe o local de carregamento");
+    if (!loading.trim()) next.loading = t("Informe o local de início da viagem");
     if (!isNaN(a) && !isNaN(b) && b < a) {
       next.kmEnd = t("O KM final deve ser igual ou superior ao KM inicial");
     }
     if (toISODate(endDate) < toISODate(date)) {
-      next.endDate = t("A data final não pode ser anterior à data de carregamento");
+      next.endDate = t("A data final não pode ser anterior à data de início da viagem");
     }
     // Ao fechar, KM final e local de descarga são opcionais: a viagem pode ser
     // aberta num lugar e fechada em outro (fica marcada como fechada).
@@ -216,13 +216,13 @@ export default function EditarViagemScreen() {
               <View style={styles.infoBanner} testID="closing-banner">
                 <FlagCheckered size={18} color={colors.brandPrimary} weight="bold" />
                 <Text style={styles.bannerText}>
-                  {t("Você tem uma viagem em aberto. Use Salvar para gravar as alterações e manter a viagem aberta, ou Fechar viagem para encerrá-la. KM final e local de descarga são opcionais.")}
+                  {t("Você tem uma viagem em aberto. Use Salvar para gravar as alterações e manter a viagem aberta, ou Fechar viagem para encerrá-la. KM final e local de fim da viagem são opcionais.")}
                 </Text>
               </View>
             ) : null}
 
             <View style={styles.row}>
-              <DateInputField label={t("Data de Carregamento")} value={date} onChange={setDate} testID="edit-start-date" />
+              <DateInputField label={t("Data de início da viagem")} value={date} onChange={setDate} testID="edit-start-date" />
             </View>
             <View style={styles.row}>
               <DateInputField label={t("Data final da viagem")} value={endDate} onChange={setEndDate} error={errors.endDate} testID="edit-end-date" />
@@ -249,9 +249,9 @@ export default function EditarViagemScreen() {
               </View>
             </View>
 
-            <TextField label={t("Local de carregamento")} value={loading} onChangeText={setLoading} placeholder={t("Ex.: Centro de distribuição")} error={errors.loading} onFocus={() => loadGps.capture()} testID="edit-loading" />
+            <TextField label={t("Local de início da viagem")} value={loading} onChangeText={setLoading} placeholder={t("Ex.: Centro de distribuição")} error={errors.loading} onFocus={() => loadGps.capture()} testID="edit-loading" />
             <CoordsRow coords={loadGps.coords} locating={loadGps.locating} error={loadGps.error} onRefresh={() => loadGps.capture(true)} onClear={loadGps.clear} onManual={loadGps.setCoords} testID="edit-coords-loading" />
-            <TextField label={t("Local de descarga")} value={unload} onChangeText={setUnload} placeholder={t("Ex.: Cliente / destino")} error={errors.unloading} onFocus={() => unloadGps.capture()} testID="edit-unloading" />
+            <TextField label={t("Local de fim da viagem")} value={unload} onChangeText={setUnload} placeholder={t("Ex.: Cliente / destino")} error={errors.unloading} onFocus={() => unloadGps.capture()} testID="edit-unloading" />
             <CoordsRow coords={unloadGps.coords} locating={unloadGps.locating} error={unloadGps.error} onRefresh={() => unloadGps.capture(true)} onClear={unloadGps.clear} onManual={unloadGps.setCoords} testID="edit-coords-unloading" />
 
             <TextField label={t("Observações")} value={notes} onChangeText={setNotes} placeholder={t("Opcional")} multiline numberOfLines={3} style={styles.notesInput} testID="edit-notes" />

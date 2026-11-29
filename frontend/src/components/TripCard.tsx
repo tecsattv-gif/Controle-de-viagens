@@ -74,13 +74,13 @@ export function TripCard({ trip, onEdit, onDelete }: Props) {
         {trip.loading_place ? (
           <InfoRow
             icon={<MapPin size={16} color={colors.muted} weight="bold" />}
-            text={t("Carga: {p}", { p: trip.loading_place })}
+            text={t("Início: {p}", { p: trip.loading_place })}
           />
         ) : null}
         {trip.unloading_place ? (
           <InfoRow
             icon={<MapPin size={16} color={colors.brandPrimary} weight="bold" />}
-            text={t("Descarga: {p}", { p: trip.unloading_place })}
+            text={t("Fim: {p}", { p: trip.unloading_place })}
           />
         ) : null}
         {trip.vehicle_label ? (

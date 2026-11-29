@@ -54,7 +54,7 @@ export const HELP_ARTICLES: HelpArticle[] = [
     steps: [
       "Na aba Nova, selecione o veículo e o motorista.",
       "Informe o KM inicial; o KM final pode ficar em branco (viagem em aberto).",
-      "Preencha locais de carga/descarga e observações, se quiser.",
+      "Preencha os locais de início/fim da viagem e observações, se quiser.",
       "Salve. Se houver viagem em aberto, 'Nova Viagem' abre para concluir.",
       "Consulte e edite tudo no Histórico.",
     ],

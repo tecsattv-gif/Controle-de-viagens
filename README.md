@@ -1,4 +1,4 @@
-# Controle de Viagens — versão 1.5.0 (dados só no telefone)
+# Controle de Viagens — versão 1.6.0 (dados só no telefone)
 
 App de diário de bordo para motoristas: viagens, fretes, despesas, abastecimentos, pneus, troca de óleo, OS, controle diário/mensal de KM e relatórios PDF/CSV. Feito com Expo / React Native.
 
@@ -15,9 +15,17 @@ App de diário de bordo para motoristas: viagens, fretes, despesas, abasteciment
   - quem nunca teve conta toca em "Não, começar do zero";
   - a importação pode ser repetida em Cadastros → Backup ("Trazer dados da conta online") e nunca duplica registros.
 
+## Nomes dos campos da viagem (1.6.0)
+Na tela de nova viagem e em **Editar viagem / Fechar viagem**:
+- **Data de Carregamento** passou a se chamar **Data de início da viagem**
+- **Local de carregamento** passou a se chamar **Local de início da viagem**
+- **Local de descarga** passou a se chamar **Local de fim da viagem**
+
+Os relatórios (tela e PDF) mostram **Início da viagem** / **Fim da viagem**, e os cartões do Histórico mostram **Início:** / **Fim:**. As mensagens de aviso e a Ajuda usam os nomes novos, também em espanhol, inglês e francês. Só mudaram os nomes na tela: os dados gravados (`loading_place`, `unloading_place`) continuam os mesmos, então nada se perde e backups antigos restauram normalmente.
+
 ## Coordenadas GPS
 Ao tocar num campo de local, o app grava as coordenadas do GPS e mostra a linha 📍 logo abaixo:
-- **Viagem:** Local de carregamento e Local de descarga (nova viagem e editar/fechar viagem)
+- **Viagem:** Local de início da viagem e Local de fim da viagem (nova viagem e editar/fechar viagem)
 - **Abastecimento:** Local do abastecimento
 - **Controle diário:** Local de início, Local de fim e cada parada (a parada pode ter só as coordenadas, sem nome)
 
@@ -33,10 +41,10 @@ Nos relatórios PDF por período, o separador **•** entre itens sai maior e em
 Calculada pelo **KM do Diesel** gravado em cada abastecimento (método do tanque cheio), em `frontend/src/utils/fuel.ts` (`computeConsumption`): km rodados = maior KM − menor KM dos abastecimentos do período/selecionados; litros = diesel de todos, **menos o primeiro** (esse diesel foi gasto antes). Vale para a tela Abastecimentos (mês), o Relatório de Abastecimentos (só os marcados) e o Relatório geral. Se houver menos de dois abastecimentos com KM, usa os km das viagens do período ÷ litros, como antes. Antes (até 1.2.0) a média dependia só dos km das viagens e ficava em 0,00 quando a viagem estava em aberto ou sem KM final.
 
 ## Fechar viagem em aberto
-Ao fechar uma viagem em aberto, **só a data final é obrigatória**. **KM final** e **Local de descarga** são opcionais, porque a viagem pode ser aberta num lugar e fechada em outro. A viagem fechada pelo botão **Fechar viagem** fica marcada como fechada (campo `closed`) e não volta a aparecer como "em aberto", mesmo sem KM final nem descarga. Editar uma viagem fechada não a reabre.
+Ao fechar uma viagem em aberto, **só a data final é obrigatória**. **KM final** e **Local de fim da viagem** são opcionais, porque a viagem pode ser aberta num lugar e fechada em outro. A viagem fechada pelo botão **Fechar viagem** fica marcada como fechada (campo `closed`) e não volta a aparecer como "em aberto", mesmo sem KM final nem local de fim. Editar uma viagem fechada não a reabre.
 
 Na tela **Fechar viagem em aberto** há dois botões:
-- **Salvar** — grava as alterações (observações, carregamento, veículo etc.) e a viagem **continua em aberto**.
+- **Salvar** — grava as alterações (observações, local de início, veículo etc.) e a viagem **continua em aberto**.
 - **Fechar viagem** — grava e encerra a viagem.
 
 A barra de botões respeita a área das teclas de navegação do Android (não fica por baixo delas).
@@ -80,7 +88,7 @@ Desde a **1.4.1** o APK é assinado com uma **chave de release própria** (a mes
 - O app oficial (Emergent/EAS) não muda: ele tem a assinatura própria dele.
 
 ## APK
-O GitHub Actions (`.github/workflows/build.yml`) gera a cada envio para `main` o APK. Baixe em **Releases** (o mais novo é o "Latest") ou em **Actions → artefato `controle-viagens-apk`**. O arquivo se chama `ControleViagens-<versão>.apk` (ex.: `ControleViagens-1.5.0.apk`).
+O GitHub Actions (`.github/workflows/build.yml`) gera a cada envio para `main` o APK. Baixe em **Releases** (o mais novo é o "Latest") ou em **Actions → artefato `controle-viagens-apk`**. O arquivo se chama `ControleViagens-<versão>.apk` (ex.: `ControleViagens-1.6.0.apk`).
 
 Desde a **1.4.3** o nome no celular é **"Controle de Viagens"** (antes "Viagens TESTE"), e o artefato/arquivo não têm mais "teste" no nome (antes `controle-viagens-teste-apk` com `app-release.apk`). O **pacote** continua `com.emergent.appbuilderdemo.chwn0a.teste` de propósito: é o que já está instalado, e trocar o pacote impediria a atualização por cima (seria outro app). Por isso ele ainda instala ao lado do app antigo da Emergent; se os dois estiverem no celular, os dois aparecem com nome parecido.
 
