@@ -294,7 +294,12 @@ export default function ControleDiarioFormScreen() {
             <TextField
               label={t("Local de fim")}
               value={endPlace}
-              onChangeText={setEndPlace}
+              onChangeText={(v) => {
+                // Ao inserir o local de fim (campo estava vazio), a hora de fim
+                // vira a hora atual. Depois disso ela continua editável à mão.
+                if (!endPlace.trim() && v.trim()) setEndTime(formatTimeHM(new Date()));
+                setEndPlace(v);
+              }}
               placeholder={t("Ex.: Garagem / destino")}
               error={errors.endPlace}
               onFocus={() => endGps.capture()}
