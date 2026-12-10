@@ -22,6 +22,8 @@ import {
   TimeUnit,
   computeNextDate,
   computeNextKm,
+  alertKmStages,
+  effectiveFirstAlertKm,
   maxKmFrom,
   oilChangeTotal,
   useCreateOilChange,
@@ -62,7 +64,7 @@ const emptyOil = (): OilDraft => ({
   interval_km: "",
   interval_time: "",
   time_unit: "months",
-  alert_km: "",
+  alert_km: "5000",
   alert_days: "",
   label: "",
 });
@@ -526,10 +528,18 @@ function OilCard({
                     </View>
                     <View style={{ width: 12 }} />
                     <View style={{ flex: 1 }}>
-                      <TextField label={t("Avisar antes (KM)")} value={draft.alert_km} onChangeText={(v) => set({ alert_km: v })} keyboardType="number-pad" placeholder="0" testID={`${testPrefix}-alert-km`} />
+                      <TextField label={t("Primeiro aviso (KM antes)")} value={draft.alert_km} onChangeText={(v) => set({ alert_km: v })} keyboardType="number-pad" placeholder="5000" testID={`${testPrefix}-alert-km`} />
                     </View>
                   </View>
                   {nextKm > 0 ? <Text style={styles.nextText}>{t("Próxima troca")}: {nextKm.toLocaleString("pt-BR")} km</Text> : null}
+                  {(() => {
+                    const stages = alertKmStages(effectiveFirstAlertKm({ alert_km: Number(draft.alert_km) || 0, interval_km: Number(draft.interval_km) || 0 }));
+                    return stages.length > 0 ? (
+                      <Text style={styles.alertHint}>
+                        {t("Avisos quando faltarem {s} km e quando vencer.", { s: stages.map((x) => x.toLocaleString("pt-BR")).join(" / ") })}
+                      </Text>
+                    ) : null;
+                  })()}
                 </>
               ) : null}
 
@@ -638,6 +648,7 @@ const useStyles = makeStyles((colors) => ({
   optionText: { fontFamily: fonts.body, fontSize: 13, fontWeight: "700", color: colors.onSurfaceSecondary, textAlign: "center" },
   optionTextActive: { color: colors.onBrandPrimary },
   nextText: { fontFamily: fonts.displaySemiBold, fontSize: 14, color: colors.brandPrimary, marginBottom: 8 },
+  alertHint: { fontFamily: fonts.body, fontSize: 13, color: colors.muted, marginBottom: 8 },
   copyBtn: { paddingVertical: 10, alignItems: "center", marginBottom: 6 },
   copyText: { fontFamily: fonts.displaySemiBold, fontSize: 14, color: colors.brandPrimary },
   totalRow: {

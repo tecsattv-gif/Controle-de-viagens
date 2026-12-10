@@ -231,9 +231,11 @@ function OilChangeCard({
         {c.next_km ? <Text style={styles.compNext}>{t("Próxima por KM")}: {formatInt(c.next_km)} km</Text> : null}
         {c.next_date ? <Text style={styles.compNext}>{t("Próxima por tempo")}: {formatDateBR(c.next_date)}</Text> : null}
         {st && st.status === "overdue" ? (
-          <Text style={styles.badgeOverdue}>🔴 {t("TROCA VENCIDA")} ({reasonText(st.byKm, st.byTime)})</Text>
+          <Text style={styles.badgeOverdue}>🔴 {t("TROCA VENCIDA")} ({reasonText(st.byKm, st.byTime)}){st.kmThreshold === 0 && st.remainingKm !== null ? ` · ${t("passou {km} km — trocar com urgência", { km: formatInt(-st.remainingKm) })}` : ""}</Text>
+        ) : st && st.status === "upcoming" && st.kmThreshold !== null && st.kmThreshold <= 1000 && st.remainingKm !== null ? (
+          <Text style={styles.badgeOverdue}>🟠 {t("IMPORTANTE: faltam {km} km para a troca", { km: formatInt(st.remainingKm) })}</Text>
         ) : st && st.status === "upcoming" ? (
-          <Text style={styles.badgeUpcoming}>🟡 {t("Troca próxima")} ({reasonText(st.byKm, st.byTime)})</Text>
+          <Text style={styles.badgeUpcoming}>🟡 {t("Troca próxima")} ({reasonText(st.byKm, st.byTime)}){st.byKm && st.remainingKm !== null ? ` · ${t("faltam {km} km", { km: formatInt(st.remainingKm) })}` : ""}</Text>
         ) : null}
       </View>
     );

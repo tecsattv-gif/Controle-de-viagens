@@ -31,6 +31,7 @@ import { useTrips } from "@/src/api/trips";
 import { useDailyLogs, dailyKm } from "@/src/api/dailyLogs";
 import { useMonthlyKm } from "@/src/api/monthlyKm";
 import { maxKmFrom, oilChangeAlerts, useOilChanges } from "@/src/api/oilChanges";
+import { useOilAlertPopups } from "@/src/components/useOilAlertPopups";
 import { useRefuelings } from "@/src/api/refuelings";
 import { useVehicles } from "@/src/api/vehicles";
 import { useDrivers } from "@/src/api/drivers";
@@ -190,6 +191,9 @@ export default function ResumoScreen() {
   const oilAlerts = oilChangeAlerts(oilData ?? [], oilCurrentKm);
   const oilOverdue = oilAlerts.filter((a) => a.status === "overdue").length;
   const oilUpcoming = oilAlerts.filter((a) => a.status === "upcoming").length;
+
+  // Janelas de aviso da troca de óleo (5000 → 3000 → 1000 km → vencida).
+  useOilAlertPopups(oilAlerts, t, !!oilData && !!data && !!dailyLogData);
 
   const trips = data ?? [];
   const vehicles = vehicleData ?? [];

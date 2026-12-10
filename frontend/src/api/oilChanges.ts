@@ -156,7 +156,32 @@ export type CompStatus = {
   status: "overdue" | "upcoming" | "ok";
   byKm: boolean;
   byTime: boolean;
+  // KM que faltam para a troca (negativo = passou). null quando não controla por KM.
+  remainingKm: number | null;
+  // Etapa do aviso por KM: o limite (5000, 3000, 1000…) em que o KM restante está,
+  // 0 = vencida, null = sem aviso por KM.
+  kmThreshold: number | null;
 };
+
+// Avisos por KM em etapas: primeiro aviso (campo "Primeiro aviso", padrão 5000),
+// depois aos 3000 e aos 1000 km que faltam, e por fim quando vence.
+export const DEFAULT_FIRST_ALERT_KM = 5000;
+export const IMPORTANT_ALERT_KM = 1000;
+
+export function effectiveFirstAlertKm(c: Pick<OilComponent, "alert_km" | "interval_km">): number {
+  const a = c.alert_km || 0;
+  if (a <= 0) return 0;
+  // Valor sem sentido (ex.: alguém digitou o KM da próxima troca, maior que o intervalo):
+  // usa o padrão de 5000 km.
+  if (c.interval_km > 0 && a >= c.interval_km) return Math.min(DEFAULT_FIRST_ALERT_KM, c.interval_km);
+  return a;
+}
+
+export function alertKmStages(firstAlertKm: number): number[] {
+  if (firstAlertKm <= 0) return [];
+  const set = new Set([firstAlertKm, 3000, IMPORTANT_ALERT_KM].filter((x) => x <= firstAlertKm));
+  return [...set].sort((a, b) => b - a);
+}
 
 function daysBetween(fromISO: string, toISODateStr: string): number {
   const a = parseISODate(fromISO).getTime();
@@ -171,10 +196,20 @@ export function componentStatus(c: OilComponent, currentKm: number, todayISO: st
 
   let overdueKm = false;
   let upcomingKm = false;
+  let remainingKm: number | null = null;
+  let kmThreshold: number | null = null;
   if (usesKm && c.next_km > 0) {
     const remaining = c.next_km - (currentKm || 0);
-    if (remaining <= 0) overdueKm = true;
-    else if (c.alert_km > 0 && remaining <= c.alert_km) upcomingKm = true;
+    remainingKm = remaining;
+    if (remaining <= 0) {
+      overdueKm = true;
+      kmThreshold = 0;
+    } else {
+      // menor etapa que ainda cobre o KM restante (5000 → 3000 → 1000)
+      const stages = alertKmStages(effectiveFirstAlertKm(c));
+      for (const s of stages) if (remaining <= s) kmThreshold = s;
+      if (kmThreshold !== null) upcomingKm = true;
+    }
   }
 
   let overdueTime = false;
@@ -191,6 +226,8 @@ export function componentStatus(c: OilComponent, currentKm: number, todayISO: st
     status: overdue ? "overdue" : upcoming ? "upcoming" : "ok",
     byKm: overdueKm || upcomingKm,
     byTime: overdueTime || upcomingTime,
+    remainingKm,
+    kmThreshold,
   };
 }
 
@@ -204,6 +241,8 @@ export type OilAlert = {
   byTime: boolean;
   nextKm: number;
   nextDate: string;
+  remainingKm: number | null;
+  kmThreshold: number | null;
 };
 
 // Only the most recent oil change per vehicle resets the clock, so alerts are
@@ -233,6 +272,8 @@ export function oilChangeAlerts(list: OilChange[], currentKm: number): OilAlert[
         byTime: st.byTime,
         nextKm: c.next_km,
         nextDate: c.next_date,
+        remainingKm: st.remainingKm,
+        kmThreshold: st.kmThreshold,
       });
     }
   }

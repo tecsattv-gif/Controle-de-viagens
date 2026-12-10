@@ -1,4 +1,4 @@
-# Controle de Viagens — versão 1.6.1 (dados só no telefone)
+# Controle de Viagens — versão 1.7.0 (dados só no telefone)
 
 App de diário de bordo para motoristas: viagens, fretes, despesas, abastecimentos, pneus, troca de óleo, OS, controle diário/mensal de KM e relatórios PDF/CSV. Feito com Expo / React Native.
 
@@ -14,6 +14,21 @@ App de diário de bordo para motoristas: viagens, fretes, despesas, abasteciment
   - se não estiver, o app pede e-mail/senha ou Google **uma única vez**;
   - quem nunca teve conta toca em "Não, começar do zero";
   - a importação pode ser repetida em Cadastros → Backup ("Trazer dados da conta online") e nunca duplica registros.
+
+## Avisos da troca de óleo por etapas (1.7.0)
+Para óleos controlados por **Quilometragem** (ou Quilometragem e tempo), o app avisa numa janela no Resumo, em etapas, conforme o KM que falta para a próxima troca:
+1. **Primeiro aviso** — quando faltarem **5.000 km** (campo **Primeiro aviso (KM antes)**, padrão 5000; pode ser mudado). Toque em **OK**.
+2. Quando faltarem **3.000 km**, avisa de novo. **OK**.
+3. Quando faltarem **1.000 km**, aviso **⚠️ Importante**. **OK**.
+4. Quando passar do KM da troca: **🔴 Troca de óleo vencida — precisa ser trocado com urgência!** Esse aviso volta a aparecer toda vez que o app é aberto, até registrar a troca nova.
+
+O OK de cada etapa fica gravado no telefone (chave `oil_alert_ack_v1`, por troca + tipo de óleo), então a mesma etapa não se repete. Uma troca de óleo nova começa as etapas do zero. Se o primeiro aviso for menor que 3.000, só ficam as etapas menores (ex.: 2.000 → 1.000 → vencida); com 0 não há avisos por KM.
+
+No formulário, abaixo de "Próxima troca", aparece a linha *Avisos quando faltarem 5.000 / 3.000 / 1.000 km e quando vencer.* No Histórico de trocas o cartão mostra quantos km faltam (🟡), **🟠 IMPORTANTE** abaixo de 1.000 km e **🔴 TROCA VENCIDA** com quantos km passou.
+
+Se o campo de aviso tiver um valor sem sentido (maior que o intervalo de troca — por exemplo, o KM da próxima troca digitado ali), o app usa 5.000 km.
+
+Código: `alertKmStages` / `effectiveFirstAlertKm` / `componentStatus` em `frontend/src/api/oilChanges.ts` e as janelas em `frontend/src/components/useOilAlertPopups.ts`.
 
 ## Hora de fim automática no controle diário (1.6.1)
 No controle diário (novo ou editar), quando você escreve o **Local de fim** e o campo estava vazio, a **Hora de fim** é preenchida sozinha com a hora atual do telefone. Ela continua **manual**: dá para corrigir a hora à mão depois, e continuar escrevendo o local não muda mais a hora. Se apagar o local de fim e escrever de novo, a hora volta a ser a atual. Código: `onChangeText` do campo Local de fim em `frontend/app/controle-diario-form.tsx`.
@@ -91,7 +106,7 @@ Desde a **1.4.1** o APK é assinado com uma **chave de release própria** (a mes
 - O app oficial (Emergent/EAS) não muda: ele tem a assinatura própria dele.
 
 ## APK
-O GitHub Actions (`.github/workflows/build.yml`) gera a cada envio para `main` o APK. Baixe em **Releases** (o mais novo é o "Latest") ou em **Actions → artefato `controle-viagens-apk`**. O arquivo se chama `ControleViagens-<versão>.apk` (ex.: `ControleViagens-1.6.1.apk`).
+O GitHub Actions (`.github/workflows/build.yml`) gera a cada envio para `main` o APK. Baixe em **Releases** (o mais novo é o "Latest") ou em **Actions → artefato `controle-viagens-apk`**. O arquivo se chama `ControleViagens-<versão>.apk` (ex.: `ControleViagens-1.7.0.apk`).
 
 Desde a **1.4.3** o nome no celular é **"Controle de Viagens"** (antes "Viagens TESTE"), e o artefato/arquivo não têm mais "teste" no nome (antes `controle-viagens-teste-apk` com `app-release.apk`). O **pacote** continua `com.emergent.appbuilderdemo.chwn0a.teste` de propósito: é o que já está instalado, e trocar o pacote impediria a atualização por cima (seria outro app). Por isso ele ainda instala ao lado do app antigo da Emergent; se os dois estiverem no celular, os dois aparecem com nome parecido.
 

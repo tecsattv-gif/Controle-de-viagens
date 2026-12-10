@@ -1197,6 +1197,17 @@ const es: Table = {
   "Nenhum controle mensal no período.": "Ningún control mensual en el período.",
   "{n} controle(s) mensal(is) no período": "{n} control(es) mensual(es) en el período",
   "Fim": "Fin",
+  "🔴 Troca de óleo vencida": "🔴 Cambio de aceite vencido",
+  "{c}{v} passou da troca ({next} km) há {km} km. Precisa ser trocado com urgência!": "{c}{v} pasó el cambio ({next} km) hace {km} km. ¡Hay que cambiarlo con urgencia!",
+  "⚠️ Importante: troca de óleo": "⚠️ Importante: cambio de aceite",
+  "{c}{v}: faltam só {km} km para a troca ({next} km). Programe a troca já.": "{c}{v}: solo faltan {km} km para el cambio ({next} km). Programe el cambio ya.",
+  "🛢️ Troca de óleo": "🛢️ Cambio de aceite",
+  "{c}{v}: faltam {km} km para a troca ({next} km).": "{c}{v}: faltan {km} km para el cambio ({next} km).",
+  "passou {km} km — trocar com urgência": "pasó {km} km — cambiar con urgencia",
+  "IMPORTANTE: faltam {km} km para a troca": "IMPORTANTE: faltan {km} km para el cambio",
+  "faltam {km} km": "faltan {km} km",
+  "Primeiro aviso (KM antes)": "Primer aviso (KM antes)",
+  "Avisos quando faltarem {s} km e quando vencer.": "Avisos cuando falten {s} km y cuando venza.",
 };
 
 const en: Table = {
@@ -2381,6 +2392,17 @@ const en: Table = {
   "Nenhum controle mensal no período.": "No monthly control in the period.",
   "{n} controle(s) mensal(is) no período": "{n} monthly control(s) in the period",
   "Fim": "End",
+  "🔴 Troca de óleo vencida": "🔴 Oil change overdue",
+  "{c}{v} passou da troca ({next} km) há {km} km. Precisa ser trocado com urgência!": "{c}{v} passed the change ({next} km) {km} km ago. It must be changed urgently!",
+  "⚠️ Importante: troca de óleo": "⚠️ Important: oil change",
+  "{c}{v}: faltam só {km} km para a troca ({next} km). Programe a troca já.": "{c}{v}: only {km} km left until the change ({next} km). Schedule it now.",
+  "🛢️ Troca de óleo": "🛢️ Oil change",
+  "{c}{v}: faltam {km} km para a troca ({next} km).": "{c}{v}: {km} km left until the change ({next} km).",
+  "passou {km} km — trocar com urgência": "{km} km over — change urgently",
+  "IMPORTANTE: faltam {km} km para a troca": "IMPORTANT: {km} km left until the change",
+  "faltam {km} km": "{km} km left",
+  "Primeiro aviso (KM antes)": "First warning (KM before)",
+  "Avisos quando faltarem {s} km e quando vencer.": "Warnings when {s} km are left and when overdue.",
 };
 
 const fr: Table = {
@@ -3565,6 +3587,17 @@ const fr: Table = {
   "Nenhum controle mensal no período.": "Aucun contrôle mensuel sur la période.",
   "{n} controle(s) mensal(is) no período": "{n} contrôle(s) mensuel(s) sur la période",
   "Fim": "Fin",
+  "🔴 Troca de óleo vencida": "🔴 Vidange dépassée",
+  "{c}{v} passou da troca ({next} km) há {km} km. Precisa ser trocado com urgência!": "{c}{v} a dépassé la vidange ({next} km) de {km} km. À changer d'urgence !",
+  "⚠️ Importante: troca de óleo": "⚠️ Important : vidange",
+  "{c}{v}: faltam só {km} km para a troca ({next} km). Programe a troca já.": "{c}{v} : plus que {km} km avant la vidange ({next} km). Planifiez-la dès maintenant.",
+  "🛢️ Troca de óleo": "🛢️ Vidange",
+  "{c}{v}: faltam {km} km para a troca ({next} km).": "{c}{v} : {km} km avant la vidange ({next} km).",
+  "passou {km} km — trocar com urgência": "dépassé de {km} km — à changer d'urgence",
+  "IMPORTANTE: faltam {km} km para a troca": "IMPORTANT : {km} km avant la vidange",
+  "faltam {km} km": "encore {km} km",
+  "Primeiro aviso (KM antes)": "Premier avertissement (KM avant)",
+  "Avisos quando faltarem {s} km e quando vencer.": "Avertissements à {s} km restants et à l'échéance.",
 };
 
 // pt-PT: only the strings that differ from pt-BR; everything else falls back to
